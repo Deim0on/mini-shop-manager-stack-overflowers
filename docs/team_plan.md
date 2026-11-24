@@ -47,23 +47,13 @@
 
 ## Як працювати
 
-```powershell
-git clone https://github.com/Deim0on/mini-shop-manager-stack-overflowers.git
-cd mini-shop-manager-stack-overflowers
-git switch -c feature/f04-prodaty        # гілка на вашу функцію
-# ... пишете код у своєму файлі src/fNN_*.cpp ...
-bash tests/run_tests.sh                  # усе має проходити
-git add src tests
-git commit -m "Implement f04 sell"
-git push -u origin feature/f04-prodaty   # потім Pull Request у main
-```
+**Детальна покрокова інструкція з гілок, комітів і Pull Request, з розбором типових помилок: [git_guide.md](git_guide.md). Прочитайте її перед початком.**
 
-Правила:
-- Один файл у вас, чужі не чіпаємо.
-- Збірка `g++ -std=c++17 -Wall -Wextra -o shop src/*.cpp` без жодного попередження.
-- Без STL-контейнерів (vector, list, map, stack, queue). Склад це динамічний масив, історія це стек на зв'язному списку.
+Коротко:
+- Кожен працює у власній гілці `feature/fNN-назва` і лише у своєму файлі. У `main` напряму не пушимо, тільки через Pull Request.
+- Перед PR: збірка `g++ -std=c++17 -Wall -Wextra -o shop src/*.cpp` без попереджень, `bash tests/run_tests.sh` без провалів, 3–6 власних тестів у `tests/cases/`.
+- Без STL-контейнерів (vector, list, map, stack, queue): склад це динамічний масив, історія це стек на зв'язному списку.
 - Помилка вводу не ламає програму: пише, що не так, і питає ще раз.
-- Перед PR додайте 3–6 тестів у `tests/cases/` (формат: `NAME.in` і `NAME.expect`, див. наявні).
 
 ## Порядок, щоб не блокувати одне одного
 1. Маркіян: `vvid.cpp`. Решта може писати код паралельно, бо заглушка вже працює.
