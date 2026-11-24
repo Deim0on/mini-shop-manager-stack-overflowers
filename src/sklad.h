@@ -1,0 +1,61 @@
+#pragma once
+#include <iostream>
+#include <string>
+using namespace std;
+
+// ===== Спільні типи (пише TL, інші не змінюють без домовленості) =====
+
+enum Kategoriya{PAPER,WRITING,OTHER};
+
+struct Tovar{
+    string nazva;
+    double cina;
+    int kilkist;
+    Kategoriya kat;
+};
+
+// Один запис про продаж. Лежить у вузлі стека (історія продажів).
+struct Prodazh{
+    string nazva;
+    int kilkist;
+    double cina;      // ціна одиниці на момент продажу
+    Kategoriya kat;   // потрібна, якщо товар видалили і його треба відновити при скасуванні
+};
+
+struct Vuzol{
+    Prodazh p;
+    Vuzol*next;
+};
+
+// ===== Склад: динамічний масив (new[], росте вдвічі) =====
+extern Tovar*tovary;
+extern int kilkistTovariv;   // скільки товарів зараз
+extern int mistkist;         // на скільки місць виділено пам'ять
+
+// ===== Історія продажів: стек на зв'язному списку =====
+extern Vuzol*verkh;          // вершина стека, nullptr якщо історія порожня
+
+// ===== sklad.cpp (TL) =====
+string nazvaKat(Kategoriya k);
+ostream&operator<<(ostream&out,const Tovar&t);
+void dodajTovar(const Tovar&t);                 // додає в кінець, збільшує масив вдвічі, коли місця немає
+int znajtyIndeks(const string&nazva);           // індекс товару за точною назвою (без урахування регістру) або -1
+void ochystyty();                               // delete[] масиву і всіх вузлів стека, викликається при виході
+
+// ===== vvid.cpp (Маркіян): безпечний ввід, помилка не ламає програму =====
+int chytatyInt(const string&pidkazka,int min,int max);
+double chytatyDouble(const string&pidkazka,double min,double max);
+string chytatyNazvu(const string&pidkazka);
+Kategoriya chytatyKat();
+
+// ===== 10 функцій меню, кожна у своєму файлі =====
+void f1_dodaty();         // TL
+void f2_pokazaty();       // TL
+void f3_poshuk();         // Василь
+void f4_prodaty();        // Іван
+void f5_popovnyty();      // Маркіян
+void f6_zminytyCinu();    // Василь
+void f7_vydalyty();       // Маркіян
+void f8_zvit();           // Олег
+void f9_znyzhka();        // Олег
+void f10_skasuvaty();     // Іван
