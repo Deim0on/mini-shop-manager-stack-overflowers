@@ -9,7 +9,7 @@ void f1_dodaty(){
         return;
     }
     t.cina=chytatyDouble("Price",0.01,1000000);
-    t.kilkist=chytatyInt("Quantity",0,1000000);
+    t.kilkist=chytatyInt("Quantity",1,1000000);
     t.kat=chytatyKat();
     dodajTovar(t);
     cout<<"Added: "<<t.nazva<<"\n";
