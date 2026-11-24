@@ -1,6 +1,7 @@
 # Mini Shop Manager 2.0: план команди Stack Overflowers
 
 Вимоги: [spec_i_pytannya.md](spec_i_pytannya.md). Як працювати з Git: [git_guide.md](git_guide.md) (**прочитайте першою**).
+**Не ясно, що робити? Дивіться [start_here.md](start_here.md).**
 Репозиторій: https://github.com/Deim0on/mini-shop-manager-stack-overflowers
 
 ## З чого почати (всім, 10 хвилин)
