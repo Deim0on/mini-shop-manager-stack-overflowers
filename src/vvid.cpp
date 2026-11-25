@@ -1,36 +1,92 @@
-// ЗАГЛУШКА, яка вже працює. Власник: Маркіян, він доробляє і замінює.
-// TODO (Маркіян): не приймати "12abc" і "2.5" як ціле число, порожній рядок, кому замість крапки,
-//                 надто довгий ввід, і щоб Ctrl+D / кінець вводу не зациклювали програму.
+// Безпечний ввід даних
+
 #include "sklad.h"
 #include <cstdlib>
 
 int chytatyInt(const string&pidkazka,int min,int max){
-    int x;
+    string s;
     while(true){
         cout<<pidkazka<<" ["<<min<<".."<<max<<"]: ";
-        if(cin>>x&&x>=min&&x<=max){
-            cin.ignore(1000,'\n');
-            return x;
+        if (!getline(cin, s)) {
+            exit(0); 
         }
-        if(cin.eof()){exit(0);}
-        cin.clear();
-        cin.ignore(1000,'\n');
-        cout<<"Error: enter an integer from "<<min<<" to "<<max<<"\n";
+
+        bool ok;
+        ok = !s.empty();
+        size_t start = 0;
+        if (ok && s[0] == '-') {
+            start = 1;
+            if (s.size() == 1) ok = false;
+        }
+
+        for (size_t i = start; i < s.size(); i++) {
+            if (s[i] < '0' || s[i] > '9') {
+                ok = false;
+                break;
+            }
+        }
+
+        if (ok) {
+            try {
+                int x = stoi(s);
+                if (x >= min && x <= max) {
+                    return x;
+                }
+            } catch (...) {
+            }
+        }
+
+        cout << "Error: enter an integer from " << min << " to "<< max << "\n";
     }
 }
 
 double chytatyDouble(const string&pidkazka,double min,double max){
-    double x;
+    string s;
+
     while(true){
+        int dots = 0;
+        int digits = 0;
         cout<<pidkazka<<" ["<<min<<".."<<max<<"]: ";
-        if(cin>>x&&x>=min&&x<=max){
-            cin.ignore(1000,'\n');
-            return x;
+        if (!getline(cin, s)) {
+            exit(0); 
         }
-        if(cin.eof()){exit(0);}
-        cin.clear();
-        cin.ignore(1000,'\n');
-        cout<<"Error: enter a number from "<<min<<" to "<<max<<"\n";
+
+        bool ok;
+        ok = !s.empty();
+        size_t start = 0;
+        if (ok && s[0] == '-') {
+            start = 1;
+            if (s.size() == 1) ok = false;
+        }
+
+        for (size_t i = start; i < s.size(); i++) {
+            if (s[i] >= '0' && s[i] <= '9') {
+                digits++;
+            } else if (s[i] == '.') {
+                dots++;
+                if (dots > 1) {
+                    ok = false;
+                    break;
+                }
+            } else {
+                ok = false;
+                break;
+            }
+        }
+        
+        if (digits == 0) ok = false;
+
+        if (ok) {
+            try {
+                double x = stod(s);
+                if (x >= min && x <= max) {
+                    return x;
+                }
+            } catch (...) {
+            }
+        }
+
+        cout << "Error: enter a number from " << min << " to "<< max << "\n";
     }
 }
 
