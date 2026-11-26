@@ -11,7 +11,7 @@
 | **Що я маю зробити** (мої кроки, гілка, тести) | [team_plan.md](team_plan.md), знайдіть картку зі своїм іменем |
 | **Що має вміти програма** (вимоги, user stories, помилки вводу) | [spec_i_pytannya.md](spec_i_pytannya.md), розділи 3, 4, 5 |
 | **Як працювати з Git** (гілка, коміт, push, Pull Request, помилки) | [git_guide.md](git_guide.md) |
-| **Рішення команди** (мінімальна ціна, округлення, підтвердження видалення тощо) | [spec_i_pytannya.md](spec_i_pytannya.md), розділ 6 |
+| **Рішення викладача** (мінімальна ціна, кількість 0, округлення, відновлення при скасуванні тощо) | [spec_i_pytannya.md](spec_i_pytannya.md), розділ 6 |
 | **Готові функції, які можна викликати** (`znajtyIndeks`, `chytatyInt`, стек `verkh`) | [../src/sklad.h](../src/sklad.h) |
 | **Мій файл із завданням** | `src/` (див. таблицю «Хто який файл» нижче) |
 | **Приклади готового коду** | [../src/f01_dodaty.cpp](../src/f01_dodaty.cpp) і [../src/f02_pokazaty.cpp](../src/f02_pokazaty.cpp) |
