@@ -3,12 +3,21 @@
 #include "sklad.h"
 #include <cstdlib>
 
-int chytatyInt(const string&pidkazka,int min,int max){
+int chytatyInt(const string&pidkazka, int min, int max){
     string s;
-    while(true){
-        cout<<pidkazka<<" ["<<min<<".."<<max<<"]: ";
+    while (true){
+        cout << pidkazka << " [" << min << ".." << max << "]: ";
         if (!getline(cin, s)) {
-            exit(0); 
+            ochystyty();
+            exit(0);
+        }
+
+        while (!s.empty() && s.front() == ' ') {
+            s.erase(0, 1);
+        }
+
+        while (!s.empty() && s.back() == ' ') {
+            s.pop_back();
         }
 
         bool ok;
@@ -43,12 +52,21 @@ int chytatyInt(const string&pidkazka,int min,int max){
 double chytatyDouble(const string&pidkazka,double min,double max){
     string s;
 
-    while(true){
+    while (true){
         int dots = 0;
         int digits = 0;
-        cout<<pidkazka<<" ["<<min<<".."<<max<<"]: ";
+        cout << pidkazka << " [" << min << ".." << max << "]: ";
         if (!getline(cin, s)) {
-            exit(0); 
+            ochystyty();
+            exit(0);
+        }
+
+        while (!s.empty() && s.front() == ' ') {
+            s.erase(0, 1);
+        }
+        
+        while (!s.empty() && s.back() == ' ') {
+            s.pop_back();
         }
 
         bool ok;
@@ -93,17 +111,29 @@ double chytatyDouble(const string&pidkazka,double min,double max){
 // Назва: латиниця, цифри, пробіли, від 1 до 22 символів (довше не влізе в таблицю)
 string chytatyNazvu(const string&pidkazka){
     string s;
-    while(true){
-        cout<<pidkazka<<": ";
-        if(!getline(cin,s)){exit(0);}
-        int pogano=0;
-        for(size_t i=0;i<s.size();i++){
-            char c=s[i];
-            int bukva=(c>='a'&&c<='z')||(c>='A'&&c<='Z');
-            int cyfra=(c>='0'&&c<='9');
-            if(!bukva&&!cyfra&&c!=' '){pogano=1;}
+    while (true){
+        cout << pidkazka << ": ";
+        if (!getline(cin,s)){
+            ochystyty();
+            exit(0);
         }
-        if(s.empty()||s.size()>22||pogano){
+
+        while (!s.empty() && s.front() == ' ') {
+            s.erase(0, 1);
+        }
+        
+        while (!s.empty() && s.back() == ' ') {
+            s.pop_back();
+        }
+
+        int pogano=0;
+        for (size_t i=0; i<s.size(); i++){
+            char c=s[i];
+            int bukva=(c>='a' && c<='z')||(c>='A' && c<='Z');
+            int cyfra=(c>='0' && c<='9');
+            if (!bukva && !cyfra && c!=' '){pogano=1;}
+        }
+        if (s.empty() || s.size()>22 || pogano){
             cout<<"Error: 1-22 characters, Latin letters, digits and spaces only\n";
         } else {
             return s;
@@ -112,8 +142,8 @@ string chytatyNazvu(const string&pidkazka){
 }
 
 Kategoriya chytatyKat(){
-    int k=chytatyInt("Category (1=PAPER 2=WRITING 3=OTHER)",1,3);
-    if(k==1){return PAPER;}
-    if(k==2){return WRITING;}
+    int k = chytatyInt("Category (1=PAPER 2=WRITING 3=OTHER)",1,3);
+    if (k == 1){return PAPER;}
+    if (k == 2){return WRITING;}
     return OTHER;
 }
