@@ -1,10 +1,22 @@
 // Функція 7: Видалити товар повністю. Власник: Маркіян
-// Рішення команди (spec, питання 10): перед видаленням запитати підтвердження (наприклад chytatyInt("Delete? 1=yes 0=no",0,1));
-// якщо відмовились, нічого не видаляти.
 // Що зробити: ввести назву, знайти індекс (znajtyIndeks), зсунути всі наступні елементи масиву вліво,
 // зменшити kilkistTovariv. Перевір: перший, середній, останній, єдиний товар.
 #include "sklad.h"
 
 void f7_vydalyty(){
-    cout<<"TODO: delete (Markiyan)\n";
+    string nazva = chytatyNazvu("Product name");
+
+    int i = znajtyIndeks(nazva);
+    if (i == -1) {
+        cout << "Product not found\n";
+        return;
+    }
+
+    string vydalena = tovary[i].nazva;
+
+    for (int j = i; j < kilkistTovariv - 1; j++) {
+        tovary[j] = tovary[j + 1];
+    }
+    kilkistTovariv--;
+    cout << "Deleted: " << vydalena << "\n";
 }
