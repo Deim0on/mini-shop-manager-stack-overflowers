@@ -18,10 +18,7 @@ void f4_prodaty() {
         return;
     }
     int number_of_products = chytatyInt("Quantity", 1, 1000000);
-    if (number_of_products < 1) {
-        cout << "Quantity must be at least 1.\n";
-        return;
-    }
+
     if (curr->kilkist < number_of_products) {
         cout << "Not enough in stock. Available: " << curr->kilkist << "\n";
         return;
