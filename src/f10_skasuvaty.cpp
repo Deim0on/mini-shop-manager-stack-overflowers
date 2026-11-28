@@ -5,5 +5,20 @@
 #include "sklad.h"
 
 void f10_skasuvaty(){
-    cout<<"TODO: undo last sale (Ivan)\n";
+    if(!verkh){
+        cout << "Nothig to undo\n";
+        return;
+    }
+    Vuzol *curr = verkh;
+    verkh = verkh->next;
+    int idx = znajtyIndeks(curr->p.nazva);
+    if(idx == -1){
+        Tovar to_add = {curr->p.nazva, curr->p.cina, curr->p.kilkist, curr->p.kat};
+        dodajTovar(to_add);
+    }
+    else{
+        tovary[idx].kilkist += curr->p.kilkist;
+    }
+    cout << "The last action wan undone succesfully\n";
+    delete curr;
 }
