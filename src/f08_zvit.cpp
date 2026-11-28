@@ -3,32 +3,30 @@
 // Вивести вартість з двома цифрами після коми і список товарів, яких менше 5 штук.
 #include <iomanip>
 #include "sklad.h"
-using namespace std;
 
- double vartist(int i){
+ static double vartist(int i){
         if(i==kilkistTovariv) return 0;
         return (tovary[i].cina*tovary[i].kilkist)+vartist(i+1);
     }
 void f8_zvit(){
    if(kilkistTovariv==0){   //Немає товарів на складі
-        cout <<"Склад порожній" <<endl;
+        std::cout <<"Warehouse is empty" <<std::endl;
         return;
     }
 
-    cout<<fixed<<setprecision(2);
-    cout <<"Звіт: " <<endl;
-    cout <<"Загальна вартість: " << vartist(0) <<endl;
-    cout <<"Товари, яких менше 5 штук: " <<endl;
+    std::cout << std::fixed << std::setprecision(2);
+    std::cout << "Total value: " << vartist(0) <<std::endl;
+    std::cout << "Products with less than 5 items: " <<std::endl;
 
-    int count=0; //Товари, яких менше 5 штук
-    for(int i=0;i<kilkistTovariv;i++){ 
+    bool found=false; //Товари, яких менше 5 штук
+    for(int i=0;i<kilkistTovariv;i++){
         if(tovary[i].kilkist<5){
-            cout<<tovary[i]<<endl;
-            count++;
+            std::cout<<tovary[i]<< std::endl;
+            found=true;
         }
     }
 
-    if(count==0){ //Якщо немає товару
-        cout <<"Товарів немає " <<endl;
+    if(!found){ //Якщо немає товару
+        std::cout << "None" << std::endl;
     }
 }
