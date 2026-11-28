@@ -7,6 +7,8 @@ using namespace std;
 
 enum Kategoriya{PAPER,WRITING,OTHER};
 
+enum log_type{ADD, DELETE};
+
 struct Tovar{
     string nazva;
     double cina;
@@ -25,6 +27,7 @@ struct Prodazh{
 struct Vuzol{
     Prodazh p;
     Vuzol*next;
+    log_type type;
 };
 
 // ===== Склад: динамічний масив (new[], росте вдвічі) =====
