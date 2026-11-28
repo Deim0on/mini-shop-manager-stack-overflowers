@@ -6,3 +6,9 @@ shop: $(wildcard src/*.cpp) $(wildcard src/*.h)
 
 clean:
 	rm -f shop shop.exe
+
+asan:
+	$(CXX) $(CXXFLAGS) -g -fsanitize=address,undefined -o shop src/*.cpp
+
+test:
+	bash tests/run_tests.sh

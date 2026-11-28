@@ -2,3 +2,6 @@ shop
 shop.exe
 *.o
 .vscode/
+shop_fuzz
+shop_fuzz.exe
+tests/fuzz_failures/
