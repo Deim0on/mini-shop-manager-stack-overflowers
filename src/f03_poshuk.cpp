@@ -33,6 +33,13 @@ void f3_poshuk(){
         break;
     }
 
+    size_t l = zapyt.find_first_not_of(' ');
+    if (l == string::npos) {
+        zapyt = "";
+    } else {
+        zapyt = zapyt.substr(l, zapyt.find_last_not_of(' ') - l + 1);
+    }
+
     string shukane=naMali(zapyt);
     bool znajdeno=false;
 

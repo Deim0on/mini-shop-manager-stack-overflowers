@@ -1,5 +1,5 @@
 #include "sklad.h"
-#include <climits>
+#include <limits>
 
 void f10_skasuvaty(){
     if(!verkh){
@@ -15,8 +15,8 @@ void f10_skasuvaty(){
         cout << "Product restored: " << curr->p.nazva << "\n";
     }
     else{
-        if(curr->p.kilkist > INT_MAX - tovary[idx].kilkist){
-            tovary[idx].kilkist = INT_MAX;
+        if(curr->p.kilkist > std::numeric_limits<int>::max() - tovary[idx].kilkist){
+            tovary[idx].kilkist = std::numeric_limits<int>::max();
         }
         else{
             tovary[idx].kilkist += curr->p.kilkist;
