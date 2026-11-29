@@ -7,7 +7,9 @@
 
 | Що | Файл |
 |---|---|
-| Що я маю зробити | [docs/team_plan.md](docs/team_plan.md) |
+| Що я маю зробити (кроки по людях) | [docs/onboarding_tasks.md](docs/onboarding_tasks.md) |
+| Стан проєкту й матеріали до захисту | [docs/team_plan.md](docs/team_plan.md) |
+| Сценарій Demo | [docs/demo.md](docs/demo.md) |
 | Вимоги й критерії приймання | [docs/spec_i_pytannya.md](docs/spec_i_pytannya.md) |
 | Як працювати з Git | [docs/git_guide.md](docs/git_guide.md) |
 
