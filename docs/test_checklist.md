@@ -132,7 +132,7 @@ bash tests/fuzz.sh 1000 7 --asan                   # випадковий вхі
 | [x] | `bash tests/run_tests.sh --asan` | failed: 0 | |
 | [x] | `bash tests/fuzz.sh 1000 N --asan` для 3–5 різних N | 0 збоїв | |
 | [x] | у коді немає `vector`, `list`, `map`, `stack`, `queue` | перевірити пошуком у `src/` | |
-| [x] | заголовки лише з дозволених: `<cctype>`, `<cstring>`, `<iomanip>`, `<cstdlib>`, `<limits>`, `<iostream>`, `<string>` (`<algorithm>` для дрібниць) | `<climits>` у `f10_skasuvaty.cpp` порушує список | |
+| [!] | заголовки лише з дозволених: `<cctype>`, `<cstring>`, `<iomanip>`, `<cstdlib>`, `<limits>`, `<iostream>`, `<string>` (`<algorithm>` для дрібниць) | `<climits>` у `f10_skasuvaty.cpp` порушує список | |
 
 ## Як оформлювати баг (вкладка Issues, один баг = одне Issue)
 ```
