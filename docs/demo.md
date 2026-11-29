@@ -37,7 +37,7 @@ g++ -std=c++17 -Wall -Wextra -o shop src/*.cpp
 
 ## Повний ввід для повторення
 
-Можна скопіювати цей блок у файл `demo.in` і подати його програмі через перенаправлення вводу:
+Можна скопіювати цей блок у файл `demo.in` (збереження в UTF-8 **без BOM**) і подати його програмі через перенаправлення вводу. Спосіб запуску залежить від терміналу, див. нижче.
 
 ```text
 1
@@ -81,7 +81,24 @@ Notebook A5
 0
 ```
 
-Запуск: `./shop < demo.in` (або `.\shop < demo.in` у PowerShell).
+### Запуск з файлу
+
+**Git Bash, Linux, macOS:**
+```bash
+./shop < demo.in
+```
+
+**Windows PowerShell.** Оператор `<` у PowerShell не працює (`The '<' operator is reserved`), а запуск `Get-Content demo.in | .\shop` ненадійний: PowerShell додає BOM, і перші рядки читаються як команди меню. Надійний спосіб, коли `demo.in` створено командою нижче (вона бере блок із цього файлу й зберігає без BOM) і запущено через `cmd`:
+```powershell
+$t = Get-Content docs\demo.md -Raw -Encoding UTF8
+$m = [regex]::Match($t, '```text\r?\n(.*?)```', 'Singleline')
+$m.Groups[1].Value -replace "`r","" | Set-Content -Path demo.in -Encoding ascii
+cmd /c ".\shop.exe < demo.in"
+```
+
+Якщо вивід починається з кількох `Error: enter an integer from 0 to 10`, у `demo.in` потрапив BOM (так буває, коли зберегти файл у Блокноті як «UTF-8 with BOM» або командою `Out-File -Encoding utf8`). Створіть файл командою вище.
+
+Перевірка результату: у виводі мають бути рядки `Added: Pen`, `Revenue: 7.50`, `Products changed: 2`, `Total value: 78.62`, `Product restored: Notebook A5`, `Bye!`.
 
 ## Що варто проговорити під час показу
 
