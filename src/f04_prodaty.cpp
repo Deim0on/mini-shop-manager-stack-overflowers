@@ -30,6 +30,7 @@ void f4_prodaty() {
     new_order->p.cina = curr->cina;
     new_order->p.kat = curr->kat;
     new_order->p.kilkist = number_of_products;
+    new_order->type = log_type::SELL;
     new_order->next = verkh;
     verkh = new_order;
 }

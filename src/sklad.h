@@ -7,7 +7,9 @@ using namespace std;
 
 enum Kategoriya{PAPER,WRITING,OTHER};
 
-enum log_type{ADD, DELETE};
+enum class log_type{
+   ADD, SELL, RESTOCK, PRICE_CHANGE, DELETE, DISCOUNT, RESTORED
+};
 
 struct Tovar{
     string nazva;
@@ -16,18 +18,19 @@ struct Tovar{
     Kategoriya kat;
 };
 
-// Один запис про продаж. Лежить у вузлі стека (історія продажів).
+// Дані про операцію для стека історії (продаж, поповнення, зміна ціни, видалення, знижка).
 struct Prodazh{
     string nazva;
-    int kilkist;
-    double cina;      // ціна одиниці на момент продажу
-    Kategoriya kat;   // потрібна, якщо товар видалили і його треба відновити при скасуванні
+    int kilkist = 0;
+    double cina = 0.0;      // ціна одиниці на момент операції (або стара ціна)
+    Kategoriya kat = PAPER; // категорія товару (для відновлення або знижки)
 };
 
 struct Vuzol{
     Prodazh p;
-    Vuzol*next;
-    log_type type;
+    Vuzol*next = nullptr;
+    log_type type = log_type::ADD;
+    int discount = 0;       // відсоток знижки (для DISCOUNT)
 };
 
 // ===== Склад: динамічний масив (new[], росте вдвічі) =====
@@ -35,7 +38,7 @@ extern Tovar*tovary;
 extern int kilkistTovariv;   // скільки товарів зараз
 extern int mistkist;         // на скільки місць виділено пам'ять
 
-// ===== Історія продажів: стек на зв'язному списку =====
+// ===== Історія операцій: стек на зв'язному списку =====
 extern Vuzol*verkh;          // вершина стека, nullptr якщо історія порожня
 
 // ===== sklad.cpp (TL) =====
