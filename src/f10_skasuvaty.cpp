@@ -1,4 +1,3 @@
-// Функція 10: Скасувати останню операцію (SELL, DELETE, RESTOCK, PRICE_CHANGE, DISCOUNT). Власник: Іван
 #include "sklad.h"
 #include <limits>
 
@@ -7,74 +6,46 @@ void f10_skasuvaty(){
         cout << "Nothing to undo\n";
         return;
     }
+    Vuzol *prev = nullptr;
     Vuzol *curr = verkh;
-    verkh = verkh->next;
+    while(curr && curr->type != log_type::SELL && curr->type != log_type::DELETE){
+        prev = curr;
+        curr = curr->next;
+    }
+    if(!curr){
+        cout << "Nothing to undo\n";
+        return;
+    }
+    if(prev){
+        prev->next = curr->next;
+    }
+    else{
+        verkh = curr->next;
+    }
     int idx = znajtyIndeks(curr->p.nazva);
-    switch(curr->type){
-        case log_type::SELL:{
-            if(idx == -1){
-                Tovar to_add = {curr->p.nazva, curr->p.cina, curr->p.kilkist, curr->p.kat};
-                dodajTovar(to_add);
-                cout << "Product restored: " << curr->p.nazva << "\n";
-            }
-            else{
-                if(curr->p.kilkist > std::numeric_limits<int>::max() - tovary[idx].kilkist){
-                    tovary[idx].kilkist = std::numeric_limits<int>::max();
-                }
-                else{
-                    tovary[idx].kilkist += curr->p.kilkist;
-                }
-                cout << "The sale of the product " << curr->p.nazva << " was reverted succesfully\n";
-            }
-            break;
+    if(curr->type == log_type::DELETE){
+        if(idx == -1){
+            Tovar to_add = {curr->p.nazva, curr->p.cina, curr->p.kilkist, curr->p.kat};
+            dodajTovar(to_add);
+            cout << "Product restored: " << curr->p.nazva << "\n";
         }
-        case log_type::DELETE:{
-                Tovar to_add = {curr->p.nazva, curr->p.cina, curr->p.kilkist, curr->p.kat};
-                dodajTovar(to_add);
-                cout << "Product restored: " << curr->p.nazva << "\n";
-            break;
+        else{
+            cout << "Product already exists: " << curr->p.nazva << "\n";
         }
-        case log_type::RESTOCK:
-            if(idx == -1){
-                cout << "Product no longer exists: " << curr->p.nazva << "\n";
-            }
-            else{
-                if(tovary[idx].kilkist < curr->p.kilkist){
-                    tovary[idx].kilkist = 0;
-                }
-                else{
-                    tovary[idx].kilkist -= curr->p.kilkist;
-                }
-                cout << "Restock undone for: " << curr->p.nazva << "\n";
-            }
-            break;
-        case log_type::PRICE_CHANGE:
-            if(idx == -1){
-                cout << "Product no longer exists: " << curr->p.nazva << "\n";
-            }
-            else{
-                tovary[idx].cina = curr->p.cina;
-                cout << "Price restored for: " << curr->p.nazva << "\n";
-            }
-            break;
-        case log_type::DISCOUNT:{
-            Kategoriya kat = curr->p.kat;
-            int x = curr->discount;
-            for (int i = 0; i < kilkistTovariv; i++) {
-                if (tovary[i].kat == kat) {
-                    double v = tovary[i].cina * 100 /(100 - x);
-                    double rounded = (long long)(v * 100 + 0.5) / 100.0;
-                    if (rounded < 0.01)
-                        rounded = 0.01; //Мінімальна ціна
-                    tovary[i].cina = rounded;
-                }
-            }
-            cout << "Discount undone for category: " << nazvaKat(kat) << "\n";
-            break;
+    }
+    else if(idx == -1){
+        Tovar to_add = {curr->p.nazva, curr->p.cina, curr->p.kilkist, curr->p.kat};
+        dodajTovar(to_add);
+        cout << "Product restored: " << curr->p.nazva << "\n";
+    }
+    else{
+        if(curr->p.kilkist > std::numeric_limits<int>::max() - tovary[idx].kilkist){
+            tovary[idx].kilkist = std::numeric_limits<int>::max();
         }
-        case log_type::ADD:
-        case log_type::RESTORED:
-            break;
+        else{
+            tovary[idx].kilkist += curr->p.kilkist;
+        }
+        cout << "The last action was undone successfully\n";
     }
     delete curr;
 }

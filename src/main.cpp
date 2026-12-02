@@ -13,7 +13,8 @@ void pokazatyMenu(){
     cout<<" 7. Delete product\n";
     cout<<" 8. Warehouse report\n";
     cout<<" 9. Category discount\n";
-    cout<<"10. Undo last sale\n";
+    cout<<"10. Undo last sale/delete\n";
+    cout<<"11. Undo last action\n";
     cout<<" 0. Exit\n";
 }
 
@@ -22,7 +23,7 @@ int main(){
     int vybir=-1;
     while(vybir!=0){
         pokazatyMenu();
-        vybir=chytatyInt("Your choice",0,10);
+        vybir=chytatyInt("Your choice",0,11);
         switch(vybir){
             case 1: f1_dodaty(); break;
             case 2: f2_pokazaty(); break;
@@ -34,6 +35,7 @@ int main(){
             case 8: f8_zvit(); break;
             case 9: f9_znyzhka(); break;
             case 10: f10_skasuvaty(); break;
+            case 11: f11_ultimate_revert(); break;
             default: break;
         }
     }

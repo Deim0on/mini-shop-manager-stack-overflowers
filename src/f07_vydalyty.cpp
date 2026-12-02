@@ -14,6 +14,15 @@ void f7_vydalyty(){
 
     string vydalena = tovary[i].nazva;
 
+    Vuzol *node = new Vuzol;
+    node->p.nazva = tovary[i].nazva;
+    node->p.cina = tovary[i].cina;
+    node->p.kilkist = tovary[i].kilkist;
+    node->p.kat = tovary[i].kat;
+    node->type = log_type::DELETE;
+    node->next = verkh;
+    verkh = node;
+
     for (int j = i; j < kilkistTovariv - 1; j++) {
         tovary[j] = tovary[j + 1];
     }

@@ -54,7 +54,7 @@ double chytatyDouble(const string&pidkazka,double min,double max);
 string chytatyNazvu(const string&pidkazka);
 Kategoriya chytatyKat();
 
-// ===== 10 функцій меню, кожна у своєму файлі =====
+// ===== 11 функцій меню, кожна у своєму файлі =====
 void f1_dodaty();         // TL
 void f2_pokazaty();       // TL
 void f3_poshuk();         // Василь
@@ -65,3 +65,4 @@ void f7_vydalyty();       // Маркіян
 void f8_zvit();           // Олег
 void f9_znyzhka();        // Олег
 void f10_skasuvaty();     // Іван
+void f11_ultimate_revert(); // Іван
