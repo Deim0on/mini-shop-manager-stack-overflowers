@@ -31,9 +31,9 @@ gen() {  # gen SEED -> друкує вхід у stdout
   RANDOM=$1
   local steps=$((RANDOM % 40 + 5)) i choice
   for ((i=0; i<steps; i++)); do
-    choice=$((RANDOM % 12))                        # 0..10 пункти меню, 11 = сміття замість пункту
-    if [ $choice = 11 ]; then pick NUMS; echo; continue; fi
-    [ $choice = 0 ] && choice=$((RANDOM % 10 + 1)) # вихід лише наприкінці
+    choice=$((RANDOM % 13))                        # 0..11 пункти меню, 12 = сміття замість пункту
+    if [ $choice = 12 ]; then pick NUMS; echo; continue; fi
+    [ $choice = 0 ] && choice=$((RANDOM % 11 + 1)) # вихід лише наприкінці
     echo "$choice"
     case $choice in
       1)  pick NAMES; echo; pick NUMS; echo; pick NUMS; echo; pick CATS; echo ;;

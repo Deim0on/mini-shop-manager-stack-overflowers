@@ -6,8 +6,22 @@ void f10_skasuvaty(){
         cout << "Nothing to undo\n";
         return;
     }
+    Vuzol *prev = nullptr;
     Vuzol *curr = verkh;
-    verkh = verkh->next;
+    while(curr && curr->type != log_type::SELL){
+        prev = curr;
+        curr = curr->next;
+    }
+    if(!curr){
+        cout << "Nothing to undo\n";
+        return;
+    }
+    if(prev){
+        prev->next = curr->next;
+    }
+    else{
+        verkh = curr->next;
+    }
     int idx = znajtyIndeks(curr->p.nazva);
     if(idx == -1){
         Tovar to_add = {curr->p.nazva, curr->p.cina, curr->p.kilkist, curr->p.kat};
