@@ -26,11 +26,19 @@ struct Prodazh{
     Kategoriya kat = PAPER; // категорія товару (для відновлення або знижки)
 };
 
+struct ZminaCiny{
+    string nazva;
+    double staraCina = 0.0;
+};
+
 struct Vuzol{
     Prodazh p;
     Vuzol*next = nullptr;
     log_type type = log_type::ADD;
     int discount = 0;       // відсоток знижки (для DISCOUNT)
+    ZminaCiny* zminyCin = nullptr;
+    int kilkistZmin = 0;
+    ~Vuzol(){ delete[] zminyCin; }
 };
 
 // ===== Склад: динамічний масив (new[], росте вдвічі) =====

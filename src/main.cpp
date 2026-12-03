@@ -13,7 +13,7 @@ void pokazatyMenu(){
     cout<<" 7. Delete product\n";
     cout<<" 8. Warehouse report\n";
     cout<<" 9. Category discount\n";
-    cout<<"10. Undo last sale/delete\n";
+    cout<<"10. Undo last sale\n";
     cout<<"11. Undo last action\n";
     cout<<" 0. Exit\n";
 }

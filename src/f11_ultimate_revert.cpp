@@ -24,18 +24,7 @@ void f11_ultimate_revert(){
                 else{
                     tovary[idx].kilkist += curr->p.kilkist;
                 }
-                cout << "The sale of the product " << curr->p.nazva << " was reverted succesfully\n";
-            }
-            break;
-        }
-        case log_type::DELETE:{
-            if(idx == -1){
-                Tovar to_add = {curr->p.nazva, curr->p.cina, curr->p.kilkist, curr->p.kat};
-                dodajTovar(to_add);
-                cout << "Product restored: " << curr->p.nazva << "\n";
-            }
-            else{
-                cout << "Product already exists: " << curr->p.nazva << "\n";
+                cout << "The sale of the product " << curr->p.nazva << " was reverted successfully\n";
             }
             break;
         }
@@ -64,21 +53,16 @@ void f11_ultimate_revert(){
             break;
         case log_type::DISCOUNT:{
             Kategoriya kat = curr->p.kat;
-            int x = curr->discount;
-            for (int i = 0; i < kilkistTovariv; i++) {
-                if (tovary[i].kat == kat) {
-                    double v = tovary[i].cina * 100 /(100 - x);
-                    double rounded = (long long)(v * 100 + 0.5) / 100.0;
-                    if (rounded < 0.01)
-                        rounded = 0.01; //Мінімальна ціна
-                    if (rounded > 1000000.0)
-                        rounded = 1000000.0;
-                    tovary[i].cina = rounded;
+            for (int i = 0; i < curr->kilkistZmin; i++) {
+                int zIdx = znajtyIndeks(curr->zminyCin[i].nazva);
+                if (zIdx != -1) {
+                    tovary[zIdx].cina = curr->zminyCin[i].staraCina;
                 }
             }
             cout << "Discount undone for category: " << nazvaKat(kat) << "\n";
             break;
         }
+        case log_type::DELETE:
         case log_type::ADD:
         case log_type::RESTORED:
             break;

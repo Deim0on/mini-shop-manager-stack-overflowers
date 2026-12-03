@@ -8,7 +8,7 @@ void f10_skasuvaty(){
     }
     Vuzol *prev = nullptr;
     Vuzol *curr = verkh;
-    while(curr && curr->type != log_type::SELL && curr->type != log_type::DELETE){
+    while(curr && curr->type != log_type::SELL){
         prev = curr;
         curr = curr->next;
     }
@@ -23,17 +23,7 @@ void f10_skasuvaty(){
         verkh = curr->next;
     }
     int idx = znajtyIndeks(curr->p.nazva);
-    if(curr->type == log_type::DELETE){
-        if(idx == -1){
-            Tovar to_add = {curr->p.nazva, curr->p.cina, curr->p.kilkist, curr->p.kat};
-            dodajTovar(to_add);
-            cout << "Product restored: " << curr->p.nazva << "\n";
-        }
-        else{
-            cout << "Product already exists: " << curr->p.nazva << "\n";
-        }
-    }
-    else if(idx == -1){
+    if(idx == -1){
         Tovar to_add = {curr->p.nazva, curr->p.cina, curr->p.kilkist, curr->p.kat};
         dodajTovar(to_add);
         cout << "Product restored: " << curr->p.nazva << "\n";
