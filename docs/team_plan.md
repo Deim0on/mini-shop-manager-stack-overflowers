@@ -46,7 +46,7 @@ bash tests/fuzz.sh 1000 123
 
 Остання перевірка:
 - збірка `g++ -std=c++17 -Wall -Wextra`: успішна, без попереджень;
-- `tests/run_tests.sh`: 94 passed, 0 failed, 0 todo;
+- `tests/run_tests.sh`: 104 passed, 0 failed, 0 todo;
 - fuzz: 1000 прогонів для кожного з seed 7, 42 і 123, 0 failures;
 - у Linux (WSL) з AddressSanitizer, UBSan і LeakSanitizer: `bash tests/run_tests.sh --asan` 93 passed, 0 failed; `bash tests/fuzz.sh 200 3 --asan` 0 failures, без витоків.
 

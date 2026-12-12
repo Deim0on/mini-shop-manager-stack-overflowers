@@ -36,7 +36,7 @@
 | Перевірка | Результат |
 |---|---|
 | Збірка `g++ -std=c++17 -Wall -Wextra -o shop src/*.cpp` | Успішна, без попереджень |
-| `bash tests/run_tests.sh` | 94 passed, 0 failed, 0 todo |
+| `bash tests/run_tests.sh` | 104 passed, 0 failed, 0 todo |
 | `bash tests/fuzz.sh 1000 7` | 1000 прогонів, 0 failures (за даними Захарія; 400 прогонів повторено окремо, теж 0) |
 | `bash tests/fuzz.sh 1000 42` | 1000 прогонів, 0 failures (за даними Захарія) |
 | `bash tests/fuzz.sh 1000 123` | 1000 прогонів, 0 failures (за даними Захарія) |
