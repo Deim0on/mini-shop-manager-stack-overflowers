@@ -1,11 +1,11 @@
 #include "sklad.h"
 #include <cstdlib>
 static string obrizaty(const string& s) {
-    size_t l = s.find_first_not_of(' ');
+    size_t l = s.find_first_not_of(" \t\r\n");
     if (l == string::npos) {
         return "";
     }
-    size_t r = s.find_last_not_of(' ');
+    size_t r = s.find_last_not_of(" \t\r\n");
     return s.substr(l, r - l + 1);
 }
 
@@ -15,8 +15,7 @@ int chytatyInt(const string& pidkazka, int min, int max) {
         cout << pidkazka << " [" << min << ".." << max << "]: ";
 
         if (!getline(cin, s)) {
-            ochystyty();
-            exit(0);
+            throw EofExit{};
         }
 
         s = obrizaty(s);
@@ -40,7 +39,10 @@ int chytatyInt(const string& pidkazka, int min, int max) {
         if (ok) {
             try {
                 int x = stoi(s);
-                if (x >= min && x <= max) {
+                if (s[0] == '-' && x == 0) {
+                    ok = false;
+                }
+                if (ok && x >= min && x <= max) {
                     return x;
                 }
             } catch (...) {
@@ -55,12 +57,12 @@ double chytatyDouble(const string& pidkazka, double min, double max) {
     while (true) {
         int dots = 0;
         int digits = 0;
+        int fracDigits = 0;
 
         cout << pidkazka << " [" << min << ".." << max << "]: ";
 
         if (!getline(cin, s)) {
-            ochystyty();
-            exit(0);
+            throw EofExit{};
         }
 
         s = obrizaty(s);
@@ -77,6 +79,13 @@ double chytatyDouble(const string& pidkazka, double min, double max) {
         for (size_t i = start; i < s.size(); i++) {
             if (s[i] >= '0' && s[i] <= '9') {
                 digits++;
+                if (dots == 1) {
+                    fracDigits++;
+                    if (fracDigits > 2) {
+                        ok = false;
+                        break;
+                    }
+                }
             } else if (s[i] == '.') {
                 dots++;
                 if (dots > 1) {
@@ -96,13 +105,16 @@ double chytatyDouble(const string& pidkazka, double min, double max) {
         if (ok) {
             try {
                 double x = stod(s);
-                if (x >= min && x <= max) {
+                if (s[0] == '-' && x == 0.0) {
+                    ok = false;
+                }
+                if (ok && x >= min && x <= max) {
                     return x;
                 }
             } catch (...) {
             }
         }
-        cout << "Error: enter a number from " << min << " to " << max << "\n";
+        cout << "Error: enter a number from " << min << " to " << max << " (at most 2 decimal places)\n";
     }
 }
 
@@ -113,8 +125,7 @@ string chytatyNazvu(const string& pidkazka) {
         cout << pidkazka << ": ";
 
         if (!getline(cin, s)) {
-            ochystyty();
-            exit(0);
+            throw EofExit{};
         }
 
         s = obrizaty(s);

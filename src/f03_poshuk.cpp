@@ -13,31 +13,19 @@ static string naMali(string s){
     return s;
 }
 
-static bool pustyj(const string&s){
-    for(size_t i=0;i<s.size();i++){
-        if(s[i]!=' '&&s[i]!='\t'){return false;}
-    }
-    return true;
-}
-
 void f3_poshuk(){
     string zapyt;
     while(true){
         cout<<"Search query: ";
-        if(!getline(cin,zapyt)){return;}
-        if(!zapyt.empty()&&zapyt[zapyt.size()-1]=='\r'){zapyt.erase(zapyt.size()-1);}
-        if(pustyj(zapyt)){
+        if(!getline(cin,zapyt)){throw EofExit{};}
+        size_t l = zapyt.find_first_not_of(" \t\r\n");
+        if (l == string::npos) {
             cout<<"Query must not be empty\n";
             continue;
         }
+        size_t r = zapyt.find_last_not_of(" \t\r\n");
+        zapyt = zapyt.substr(l, r - l + 1);
         break;
-    }
-
-    size_t l = zapyt.find_first_not_of(' ');
-    if (l == string::npos) {
-        zapyt = "";
-    } else {
-        zapyt = zapyt.substr(l, zapyt.find_last_not_of(' ') - l + 1);
     }
 
     string shukane=naMali(zapyt);
@@ -46,10 +34,7 @@ void f3_poshuk(){
     for(int i=0;i<kilkistTovariv;i++){
         if(naMali(tovary[i].nazva).find(shukane)!=string::npos){
             if(!znajdeno){
-                cout<<left<<setw(4)<<"#"<<setw(22)<<"Name";
-                cout<<right<<setw(10)<<"Price"<<setw(8)<<"Qty"<<"  ";
-                cout<<left<<setw(8)<<"Category"<<right<<"\n";
-                cout<<string(54,'-')<<"\n";
+                drukZagolovokTablyci();
                 znajdeno=true;
             }
             cout<<setw(3)<<i+1<<" "<<tovary[i]<<"\n";

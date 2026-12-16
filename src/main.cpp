@@ -21,23 +21,28 @@ void pokazatyMenu(){
 int main(){
     cout<<fixed<<setprecision(2);
     int vybir=-1;
-    while(vybir!=0){
-        pokazatyMenu();
-        vybir=chytatyInt("Your choice",0,11);
-        switch(vybir){
-            case 1: f1_dodaty(); break;
-            case 2: f2_pokazaty(); break;
-            case 3: f3_poshuk(); break;
-            case 4: f4_prodaty(); break;
-            case 5: f5_popovnyty(); break;
-            case 6: f6_zminytyCinu(); break;
-            case 7: f7_vydalyty(); break;
-            case 8: f8_zvit(); break;
-            case 9: f9_znyzhka(); break;
-            case 10: f10_skasuvaty(); break;
-            case 11: f11_ultimate_revert(); break;
-            default: break;
+    try{
+        while(vybir!=0){
+            pokazatyMenu();
+            vybir=chytatyInt("Your choice",0,11);
+            switch(vybir){
+                case 1: f1_dodaty(); break;
+                case 2: f2_pokazaty(); break;
+                case 3: f3_poshuk(); break;
+                case 4: f4_prodaty(); break;
+                case 5: f5_popovnyty(); break;
+                case 6: f6_zminytyCinu(); break;
+                case 7: f7_vydalyty(); break;
+                case 8: f8_zvit(); break;
+                case 9: f9_znyzhka(); break;
+                case 10: f10_skasuvaty(); break;
+                case 11: f11_ultimate_revert(); break;
+                default: break;
+            }
         }
+    }catch(const EofExit&){
+        ochystyty();
+        return 0;
     }
     ochystyty();
     cout<<"Bye!\n";

@@ -11,6 +11,30 @@ void f11_ultimate_revert(){
     verkh = verkh->next;
     int idx = znajtyIndeks(curr->p.nazva);
     switch(curr->type){
+        case log_type::ADD:{
+            if(idx == -1){
+                cout << "Product no longer exists: " << curr->p.nazva << "\n";
+            }
+            else{
+                for(int j = idx; j < kilkistTovariv - 1; j++){
+                    tovary[j] = tovary[j + 1];
+                }
+                kilkistTovariv--;
+                cout << "Add undone, removed: " << curr->p.nazva << "\n";
+            }
+            break;
+        }
+        case log_type::DELETE:{
+            if(idx != -1){
+                cout << "Cannot restore deleted product (name already exists): " << curr->p.nazva << "\n";
+            }
+            else{
+                Tovar to_add = {curr->p.nazva, curr->p.cina, curr->p.kilkist, curr->p.kat};
+                dodajTovar(to_add);
+                cout << "Delete undone, product restored: " << curr->p.nazva << "\n";
+            }
+            break;
+        }
         case log_type::SELL:{
             if(idx == -1){
                 Tovar to_add = {curr->p.nazva, curr->p.cina, curr->p.kilkist, curr->p.kat};
@@ -20,6 +44,7 @@ void f11_ultimate_revert(){
             else{
                 if(curr->p.kilkist > std::numeric_limits<int>::max() - tovary[idx].kilkist){
                     tovary[idx].kilkist = std::numeric_limits<int>::max();
+                    cout << "Warning: quantity clamped to maximum (" << std::numeric_limits<int>::max() << ")\n";
                 }
                 else{
                     tovary[idx].kilkist += curr->p.kilkist;
@@ -35,11 +60,12 @@ void f11_ultimate_revert(){
             else{
                 if(tovary[idx].kilkist < curr->p.kilkist){
                     tovary[idx].kilkist = 0;
+                    cout << "Restock undone for: " << curr->p.nazva << " (clamped to 0)\n";
                 }
                 else{
                     tovary[idx].kilkist -= curr->p.kilkist;
+                    cout << "Restock undone for: " << curr->p.nazva << "\n";
                 }
-                cout << "Restock undone for: " << curr->p.nazva << "\n";
             }
             break;
         case log_type::PRICE_CHANGE:
@@ -53,17 +79,22 @@ void f11_ultimate_revert(){
             break;
         case log_type::DISCOUNT:{
             Kategoriya kat = curr->p.kat;
+            int restoredCount = 0;
             for (int i = 0; i < curr->kilkistZmin; i++) {
                 int zIdx = znajtyIndeks(curr->zminyCin[i].nazva);
                 if (zIdx != -1) {
                     tovary[zIdx].cina = curr->zminyCin[i].staraCina;
+                    restoredCount++;
                 }
             }
-            cout << "Discount undone for category: " << nazvaKat(kat) << "\n";
+            if (restoredCount > 0) {
+                cout << "Discount undone for category: " << nazvaKat(kat) << "\n";
+            }
+            else {
+                cout << "No products to restore for category: " << nazvaKat(kat) << "\n";
+            }
             break;
         }
-        case log_type::DELETE:
-        case log_type::ADD:
         case log_type::RESTORED:
             break;
     }

@@ -12,5 +12,10 @@ void f1_dodaty(){
     t.kilkist=chytatyInt("Quantity",0,1000000);
     t.kat=chytatyKat();
     dodajTovar(t);
+    Vuzol *node = new Vuzol;
+    node->p.nazva = tovary[kilkistTovariv - 1].nazva;
+    node->type = log_type::ADD;
+    node->next = verkh;
+    verkh = node;
     cout<<"Added: "<<t.nazva<<"\n";
 }
