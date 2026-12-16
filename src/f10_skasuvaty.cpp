@@ -31,11 +31,12 @@ void f10_skasuvaty(){
     else{
         if(curr->p.kilkist > std::numeric_limits<int>::max() - tovary[idx].kilkist){
             tovary[idx].kilkist = std::numeric_limits<int>::max();
+            cout << "Warning: quantity clamped to maximum (" << std::numeric_limits<int>::max() << ")\n";
         }
         else{
             tovary[idx].kilkist += curr->p.kilkist;
         }
-        cout << "The last action was undone successfully\n";
+        cout << "Sale undone: " << curr->p.nazva << "\n";
     }
     delete curr;
 }

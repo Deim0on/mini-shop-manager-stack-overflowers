@@ -17,7 +17,8 @@ void f4_prodaty() {
         cout << "Out of stock (0 available).\n";
         return;
     }
-    int number_of_products = chytatyInt("Quantity", 1, 1000000);
+    int maxQty = curr->kilkist > 1000000 ? curr->kilkist : 1000000;
+    int number_of_products = chytatyInt("Quantity", 1, maxQty);
 
     if (curr->kilkist < number_of_products) {
         cout << "Not enough in stock. Available: " << curr->kilkist << "\n";

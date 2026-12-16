@@ -14,20 +14,28 @@ string nazvaKat(Kategoriya k){
 
 // Один рядок таблиці: назва, ціна, кількість, категорія
 ostream&operator<<(ostream&out,const Tovar&t){
-    out<<left<<setw(22)<<t.nazva;
-    out<<right<<fixed<<setprecision(2)<<setw(10)<<t.cina;
-    out<<setw(8)<<t.kilkist<<"  ";
+    out<<left<<setw(22)<<t.nazva<<" ";
+    out<<right<<fixed<<setprecision(2)<<setw(10)<<t.cina<<" ";
+    out<<setw(10)<<t.kilkist<<"  ";
     out<<left<<setw(8)<<nazvaKat(t.kat)<<right;
     return out;
 }
 
+void drukZagolovokTablyci(){
+    cout<<left<<setw(4)<<"#"<<setw(22)<<"Name"<<" ";
+    cout<<right<<setw(10)<<"Price"<<" "<<setw(10)<<"Qty"<<"  ";
+    cout<<left<<setw(8)<<"Category"<<right<<"\n";
+    cout<<string(58,'-')<<"\n";
+}
+
 void dodajTovar(const Tovar&t){
     if(kilkistTovariv==mistkist){
-        Tovar*novyj=new Tovar[mistkist*2];
+        int novaMistkist=(mistkist==0)?2:mistkist*2;
+        Tovar*novyj=new Tovar[novaMistkist];
         for(int i=0;i<kilkistTovariv;i++){novyj[i]=tovary[i];}
         delete[]tovary;
         tovary=novyj;
-        mistkist=mistkist*2;
+        mistkist=novaMistkist;
         cout<<"[array grown to "<<mistkist<<" slots]\n";
     }
     tovary[kilkistTovariv]=t;

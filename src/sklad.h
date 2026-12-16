@@ -11,14 +11,16 @@ enum class log_type{
    ADD, SELL, RESTOCK, PRICE_CHANGE, DELETE, DISCOUNT, RESTORED
 };
 
+struct EofExit {};
+
 struct Tovar{
     string nazva;
-    double cina;
-    int kilkist;
-    Kategoriya kat;
+    double cina = 0.0;
+    int kilkist = 0;
+    Kategoriya kat = PAPER;
 };
 
-// Дані про операцію для стека історії (продаж, поповнення, зміна ціни, видалення, знижка).
+// Дані про операцію для стека історії (додавання, продаж, поповнення, зміна ціни, видалення, знижка).
 struct Prodazh{
     string nazva;
     int kilkist = 0;
@@ -38,6 +40,9 @@ struct Vuzol{
     int discount = 0;       // відсоток знижки (для DISCOUNT)
     ZminaCiny* zminyCin = nullptr;
     int kilkistZmin = 0;
+    Vuzol() = default;
+    Vuzol(const Vuzol&) = delete;
+    Vuzol& operator=(const Vuzol&) = delete;
     ~Vuzol(){ delete[] zminyCin; }
 };
 
@@ -54,6 +59,7 @@ string nazvaKat(Kategoriya k);
 ostream&operator<<(ostream&out,const Tovar&t);
 void dodajTovar(const Tovar&t);                 // додає в кінець, збільшує масив вдвічі, коли місця немає
 int znajtyIndeks(const string&nazva);           // індекс товару за точною назвою (без урахування регістру) або -1
+void drukZagolovokTablyci();                    // друк заголовка таблиці товарів
 void ochystyty();                               // delete[] масиву і всіх вузлів стека, викликається при виході
 
 // ===== vvid.cpp (Маркіян): безпечний ввід, помилка не ламає програму =====

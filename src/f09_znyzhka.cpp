@@ -35,11 +35,11 @@ void f9_znyzhka(){
             node->zminyCin[zIdx].staraCina = tovary[i].cina;
             zIdx++;
 
-            double v = tovary[i].cina * (100 - x) / 100;
-            double rounded = (long long)(v * 100 + 0.5) / 100.0;
-            if (rounded < 0.01)
-                rounded = 0.01; //Мінімальна ціна
-            tovary[i].cina = rounded;
+            long long cents = (long long)(tovary[i].cina * 100.0 + 0.5);
+            long long newCents = (cents * (100 - x) + 50) / 100;
+            if (newCents < 1)
+                newCents = 1; //Мінімальна ціна
+            tovary[i].cina = newCents / 100.0;
         }
     }
 
